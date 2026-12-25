@@ -339,7 +339,11 @@ def naturalday(value: dt.date | dt.datetime, format: str = "%b %d") -> str:
             today = dt.datetime.now(value.tzinfo).date()
         else:
             today = dt.date.today()
-        value = dt.date(value.year, value.month, value.day)
+        try:
+            value = dt.date(value.year, value.month, value.day)
+        except TypeError:
+            # Date-like objects can have missing calendar fields (e.g. pandas.NaT).
+            return str(value)
     except AttributeError:
         # Passed value wasn't date-ish
         return str(value)
@@ -370,7 +374,11 @@ def naturaldate(value: dt.date | dt.datetime) -> str:
             today = dt.datetime.now(value.tzinfo).date()
         else:
             today = dt.date.today()
-        value = dt.date(value.year, value.month, value.day)
+        try:
+            value = dt.date(value.year, value.month, value.day)
+        except TypeError:
+            # Date-like objects can have missing calendar fields (e.g. pandas.NaT).
+            return str(value)
     except AttributeError:
         # Passed value wasn't date-ish
         return str(value)
